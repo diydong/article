@@ -20,17 +20,21 @@ class X1080X:
                 "cmd": "request.get",
                 "url": url,
                 "maxTimeout": 60000,
+                "session": "1080x_session",
                 "proxy": {"url": config_manager.get().PROXY},
             }
-            res = requests.post(flare_url,
-                                headers={"Content-Type": "application/json"},
-                                timeout=600000,
-                                json=payload)
-            result = res.json()
-            if result['solution']['status'] != 200:
+            try:
+                res = requests.post(flare_url,
+                                    headers={"Content-Type": "application/json"},
+                                    timeout=600000,
+                                    json=payload)
+                result = res.json()
+                if result['solution']['status'] != 200:
+                    return None
+                html = result['solution']['response']
+                return html
+            except Exception as e:
                 return None
-            html = result['solution']['response']
-            return html
         return None
 
     def get_tid_from_list(self, fid, typeid, page):
@@ -49,6 +53,7 @@ class X1080X:
 
     def get_detail_by_tid(self, tid):
         url = f"{self.domain}/forum.php?mod=viewthread&tid={tid}&archiver=1"
+
         html = self.bypass_cf(url)
         if html:
             doc = pq(html)
@@ -76,9 +81,22 @@ class X1080X:
             }
         return None
 
+    def destroy_session(self):
+        if config_manager.get().FLARE_SOLVERR_URL:
+            flare_url = config_manager.get().FLARE_SOLVERR_URL.rstrip('/')
+            flare_url = flare_url if flare_url.endswith("/v1") else f"{flare_url}/v1"
+            payload = {
+                "cmd": "sessions.destroy",
+                "session": "1080x_session"
+            }
+            res = requests.post(flare_url,
+                                headers={"Content-Type": "application/json"},
+                                timeout=600000,
+                                json=payload)
+            return res.json()
+        return None
+
 
 x1080x = X1080X()
 
-if __name__ == '__main__':
-    result = x1080x.get_detail_by_tid(1001956)
-    print(result)
+

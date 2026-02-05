@@ -33,6 +33,7 @@ def sync_x1080_by_tid():
                 "fail_list": fail_list,
             }
         )
+    x1080x.destroy_session()
     return result
 
 
@@ -50,6 +51,7 @@ def sync_x1080_by_max_page(max_page):
                 "fail_list": fail_list,
             }
         )
+    x1080x.destroy_session()
     return result
 
 
