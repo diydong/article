@@ -261,11 +261,13 @@ def manul_download(tid, downloader, save_path):
 def batch_download(tid_list):
     for tid in tid_list:
         download_article(int(tid))
+    return success(message="成功创建下载任务")
 
 
 def batch_manul_download(tid_list, downloader, save_path):
     for tid in tid_list:
         manul_download(int(tid), downloader, save_path)
+    return success(message="成功创建下载任务")
 
 
 async def import_excel(file, db: Session):

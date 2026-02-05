@@ -22,7 +22,7 @@ def get_image(image_url):
             stream=True,
             timeout=10,
             headers={
-                'Referer': 'https://sehuatang.org/'
+                'Referer': 'https://agaghhh.cc/' if 'hxmmdd' in image_url else 'https://sehuatang.org/'
             }
         )
         resp.raise_for_status()
